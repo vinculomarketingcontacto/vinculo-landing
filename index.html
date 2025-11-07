@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vínculo — Impulsa tu negocio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <img src="images/logo.jpg" alt="Logo Vínculo" class="logo" />
+      <h1 class="title">Conecta tu negocio con el crecimiento que merece</h1>
+      <p class="subtitle">Te ayudamos a mejorar tu presencia digital, aumentar ventas y profesionalizar tu marca.</p>
+      <button id="startBtn" class="cta">Comenzar ahora</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="container card flow" id="flowCard">
+      <!-- Step indicators -->
+      <div class="steps">
+        <div class="step active" data-step="1">1</div>
+        <div class="step" data-step="2">2</div>
+        <div class="step" data-step="3">3</div>
+      </div>
+
+      <!-- Step 1: Datos del negocio -->
+      <form id="flowForm" class="stepForm" data-step="1">
+        <h2>Paso 1 — Cuéntanos de tu negocio</h2>
+        <p class="muted">Información breve para recomendar el plan ideal.</p>
+        <label>Nombre del negocio
+          <input type="text" name="businessName" required placeholder="Ej: La Casa del Sancocho" />
+        </label>
+
+        <label>¿Qué tipo de negocio tienes?
+          <select name="businessType" required>
+            <option value="">Selecciona...</option>
+            <option>Restaurante / Comida</option>
+            <option>Tienda física</option>
+            <option>Tienda de ropa</option>
+            <option>Servicios (peluquería, asesorías)</option>
+            <option>Salud / Belleza</option>
+            <option>Otro</option>
+          </select>
+        </label>
+
+        <label>¿Cuánto tiempo llevas con el negocio?
+          <select name="businessAge" required>
+            <option value="">Selecciona...</option>
+            <option>Estoy empezando</option>
+            <option>1–2 años</option>
+            <option>Más de 2 años</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" data-next="2">Ver planes</button>
+        </div>
+      </form>
+
+      <!-- Step 2: Selección de plan -->
+      <section class="stepForm hidden" data-step="2">
+        <h2>Paso 2 — Elige tu plan</h2>
+        <p class="muted">Selecciona el plan que mejor se ajuste a lo que buscas.</p>
+
+        <div class="plans">
+          <article class="plan" data-plan="básico">
+            <h3>Básico</h3>
+            <p class="plan-desc"><strong>Ideal para emprendedores o personas que estén iniciando su negocio.</strong><br>Ejemplo: restaurantes pequeños, tiendas.</p>
+            <ul>
+              <li>Creación de redes sociales</li>
+              <li>Asesoría personalizada</li>
+              <li>Diseño visual básico</li>
+              <li>Publicaciones iniciales</li>
+            </ul>
+            <div class="price">Desde <strong>COP $XXX.XXX</strong></div>
+            <button class="btn selectPlan" data-plan="Básico">Elegir Básico</button>
+          </article>
+
+          <article class="plan featured" data-plan="estándar">
+            <h3>Estándar</h3>
+            <p class="plan-desc"><strong>Perfecto para personas que ya quieren su tienda digital y llevar sus ventas de forma digital y hacer que su negocio venda mucho más.</strong></p>
+            <ul>
+              <li>Todo lo del plan Básico</li>
+              <li>Tienda virtual o página web profesional</li>
+              <li>Estrategias de marketing digital</li>
+              <li>Optimización para atraer clientes</li>
+            </ul>
+            <div class="price">Desde <strong>COP $X.XXX.XXX</strong></div>
+            <button class="btn selectPlan" data-plan="Estándar">Elegir Estándar</button>
+          </article>
+
+          <article class="plan" data-plan="avanzado">
+            <h3>Avanzado</h3>
+            <p class="plan-desc"><strong>Plan completo. Incluye entidad corporativa, publicidad, anuncios, creación y manejo de redes, tienda virtual, diseño de imagen del negocio, etc.</strong></p>
+            <ul>
+              <li>Todo lo del plan Estándar</li>
+              <li>Publicidad paga (Facebook, Instagram, Google)</li>
+              <li>Branding completo</li>
+              <li>Campañas y análisis de resultados</li>
+            </ul>
+            <div class="price">Desde <strong>COP $X.XXX.XXX+</strong></div>
+            <button class="btn selectPlan" data-plan="Avanzado">Elegir Avanzado</button>
+          </article>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" data-prev="1">Atrás</button>
+        </div>
+      </section>
+
+      <!-- Step 3: Formulario final -->
+      <form id="finalForm" class="stepForm hidden" data-step="3">
+        <h2>Paso 3 — Envíanos tus datos</h2>
+        <p class="muted">Nos pondremos en contacto contigo para organizar una asesoría.</p>
+
+        <label>Nombre completo
+          <input type="text" name="fullName" required placeholder="Tu nombre" />
+        </label>
+
+        <label>WhatsApp o teléfono
+          <input type="tel" name="phone" required placeholder="Ej: +57 300 000 0000" />
+        </label>
+
+        <label>Correo electrónico
+          <input type="email" name="email" required placeholder="tu@correo.com" />
+        </label>
+
+        <label>Plan seleccionado
+          <input type="text" name="selectedPlan" readonly />
+        </label>
+
+        <label>Mensaje (opcional)
+          <textarea name="message" rows="3" placeholder="Cuéntanos más sobre lo que necesitas..."></textarea>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn ghost" data-prev="2">Atrás</button>
+          <button type="submit" class="btn primary">Enviar mi solicitud</button>
+        </div>
+      </form>
+
+      <!-- Thank you message -->
+      <div id="thanks" class="hidden thankyou">
+        <h2>¡Gracias!</h2>
+        <p>Hemos recibido tu solicitud. Pronto un asesor de <strong>Vínculo</strong> se comunicará contigo para dar el siguiente paso.</p>
+        <p class="muted">Mientras tanto, puedes escribirnos por WhatsApp o seguirnos en redes.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/573000000000" target="_blank">Contactar por WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>© 2025 Vínculo. Todos los derechos reservados. | hola@vinculo.example | Bogotá, Colombia</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
